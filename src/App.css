@@ -10,7 +10,7 @@ button, input, textarea { font: inherit; }
 .brand-mark { display: block; flex: 0 0 auto; height: 42px; width: 42px; }
 .brand-copy { display: grid; gap: 5px; }
 .brand-name { color: inherit; font-size: 27px; font-weight: 800; letter-spacing: -.045em; white-space: nowrap; }
-.brand-tagline { color: var(--accent); font: 13px Forte, cursive; letter-spacing: .01em; margin-left: 30%; opacity: .78; white-space: nowrap; }
+.brand-tagline { color: var(--accent); font: 13px Forte, cursive; letter-spacing: .03em; margin-left: 20%; opacity: .78; white-space: nowrap; }
 .main-nav { align-items: center; display: flex; gap: 36px; font-size: 12px; font-weight: 700; }.main-nav a:not(.nav-contact) { opacity: .7; }.main-nav a:hover { opacity: 1; }
 .blog-section { background: #f6f1ea; }
 .blog-heading { align-items: end; display: flex; justify-content: space-between; gap: 20px; }
@@ -217,6 +217,7 @@ h1, h2, h3, p { margin-top: 0; }.hero h1 { font-size: clamp(64px, 9.5vw, 145px);
   will-change: transform;
   animation: technology-marquee 30s linear infinite;
 }
+.technology-marquee:hover .technology-track { animation-play-state: paused; }
 .technology-badge {
   align-items: center;
   background: rgba(255, 255, 255, .8);
@@ -231,6 +232,13 @@ h1, h2, h3, p { margin-top: 0; }.hero h1 { font-size: clamp(64px, 9.5vw, 145px);
   letter-spacing: -.04em;
   padding: 10px 18px;
   box-shadow: 0 8px 20px rgba(15, 23, 42, .05);
+  position: relative;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.technology-badge:hover {
+  box-shadow: 0 12px 24px rgba(15, 23, 42, .12);
+  transform: scale(1.5);
+  z-index: 1;
 }
 .technology-logo {
   display: block;
