@@ -77,7 +77,12 @@ export function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form
+      className="contact-form"
+      onSubmit={handleSubmit}
+      toolname="sendProjectEnquiry"
+      tooldescription="Prepare a project enquiry by entering your name, email address, and project details. The user must manually submit the form to send it."
+    >
       <label>
         Your name
         <input
@@ -86,6 +91,7 @@ export function ContactForm() {
           value={form.sender_name}
           onChange={updateField}
           placeholder="Jane Smith"
+          toolparamdescription="Name of the person making the project enquiry."
         />
       </label>
       <label>
@@ -97,6 +103,7 @@ export function ContactForm() {
           value={form.sender_email}
           onChange={updateField}
           placeholder="jane@company.com"
+          toolparamdescription="Email address where the team can reply."
         />
       </label>
       <label>
@@ -108,6 +115,7 @@ export function ContactForm() {
           onChange={updateField}
           placeholder="What are you building?"
           rows="3"
+          toolparamdescription="Description of the project, goals, and any relevant requirements."
         />
       </label>
       <input

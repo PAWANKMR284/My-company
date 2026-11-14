@@ -1,7 +1,9 @@
-# Vayulogic Tech Solution
+# Sofinfotech
+
+Slogan: Nurturing Future Innovation
 
 ## Overview
-Vayulogic Tech Solution builds web and mobile products, custom software, and automation for startups and businesses.
+Sofinfotech builds web and mobile products, custom software, and automation for startups and businesses.
 
 ## Website
 - [Homepage](https://vayulogic.netlify.app/)

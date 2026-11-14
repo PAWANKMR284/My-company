@@ -59,9 +59,9 @@ const prefetchOtherHeroImages = () => {
 const heroImages = [
   {
     image: "/images/hero-640.webp",
-    eyebrow: "Vayulogic Tech Solution · India",
+    eyebrow: "Sofinfotech · India",
     title: ["Build software", "that moves", "business forward."],
-    copy: "Vayulogic Tech Solution delivers professional web development and tailored digital products for lasting business impact.",
+    copy: "Sofinfotech delivers professional web development and tailored digital products for lasting business impact.",
   },
   {
     image:
@@ -81,10 +81,12 @@ const heroImages = [
 
 function Hero() {
   const [activeImage, setActiveImage] = useState(0);
+  const [hasChangedSlide, setHasChangedSlide] = useState(false);
   const activeSlide = heroImages[activeImage];
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
+      setHasChangedSlide(true);
       setActiveImage((currentImage) => (currentImage + 1) % heroImages.length);
     }, 6000);
 
@@ -133,6 +135,7 @@ function Hero() {
   }, []);
 
   const showImage = (index) => {
+    setHasChangedSlide(true);
     setActiveImage((index + heroImages.length) % heroImages.length);
   };
 
@@ -153,12 +156,13 @@ function Hero() {
                     <source
                       media="(min-width: 761px)"
                       type="image/avif"
-                      srcSet={heroImageUrl(image, 1440, "avif")}
+                      srcSet={heroImageSrcSet(image, "avif")}
+                      sizes="100vw"
                     />
                   </>
                 )}
                 <img
-                  className="is-active"
+                  className={`is-active${hasChangedSlide ? "" : " is-initial"}`}
                   src={heroImageUrl(image, 960)}
                   srcSet={heroImageSrcSet(image)}
                   sizes="100vw"
@@ -210,7 +214,7 @@ function Hero() {
         ))}
       </div>
       <div className="hero-wordmark" aria-hidden="true">
-        {"ARTCRAFT".split("").map((letter, index) => (
+        {"SOFINFOTECH".split("").map((letter, index) => (
           <span
             key={`${letter}-${index}`}
             style={{ animationDelay: `${index * 0.12}s` }}
@@ -268,7 +272,7 @@ function Hero() {
 function IntroSection() {
   return (
     <section className="intro section-pad reveal-section" id="about">
-      <Eyebrow>Why Vayulogic Tech Solution</Eyebrow>
+      <Eyebrow>Why Sofinfotech</Eyebrow>
       <div className="intro-grid">
         <h2>
           Good software
@@ -279,7 +283,7 @@ function IntroSection() {
           <p className="lead">
             The best digital products feel simple because a lot of care went
             into making them that way. As a Web Development Company in Varanasi,
-            Vayulogic Tech Solution brings strategy, design, and engineering
+            Sofinfotech brings strategy, design, and engineering
             together to make complex things feel clear.
           </p>
           <TextLink>More about us</TextLink>
@@ -822,7 +826,7 @@ function App() {
         }
       }
 
-      let characterIndex = 0;
+      let wordIndex = 0;
       textNodes.forEach((textNode) => {
         const fragment = document.createDocumentFragment();
         textNode.textContent.split(/(\s+)/u).forEach((part) => {
@@ -834,18 +838,12 @@ function App() {
 
           const word = document.createElement("span");
           word.className = "headline-word";
-          Array.from(part).forEach((character) => {
-            const letter = document.createElement("span");
-            letter.className = "headline-character";
-            letter.setAttribute("aria-hidden", "true");
-            letter.style.setProperty(
-              "--char-delay",
-              `${Math.min(characterIndex, 26) * 12}ms`,
-            );
-            letter.textContent = character;
-            word.appendChild(letter);
-            characterIndex += 1;
-          });
+          word.style.setProperty(
+            "--word-delay",
+            `${Math.min(wordIndex, 4) * 75}ms`,
+          );
+          word.textContent = part;
+          wordIndex += 1;
           fragment.appendChild(word);
         });
         textNode.parentNode.replaceChild(fragment, textNode);

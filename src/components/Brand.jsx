@@ -1,10 +1,17 @@
+import sofinfotechMark from "../assets/sofinfotech-mark.svg";
+
 export function Brand({ className = "" }) {
   return (
-    <a className={`brand ${className}`.trim()} href="#top">
-      <span className="brand-name">
-        <span className="brand-initial">V</span>ayuLogic
+    <a
+      className={`brand ${className}`.trim()}
+      href="#top"
+      aria-label="Sofinfotech — Nurturing Future Innovation"
+    >
+      <img className="brand-mark" src={sofinfotechMark} alt="" />
+      <span className="brand-copy">
+        <span className="brand-name">Sofinfotech</span>
+        <span className="brand-tagline">Nurturing Future Innovation...</span>
       </span>
-      <span className="brand-tagline">One-stop tech solution</span>
     </a>
   );
 }
