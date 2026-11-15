@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vayulogic.netlify.app/sitemap4.xml
+Sitemap: https://empistotech.com/sitemap4.xml

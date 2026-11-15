@@ -1,15 +1,15 @@
 {
   "entries": [
     {
-      "identifier": "urn:air:vayulogic.netlify.app:webmcp:project-enquiry",
-      "displayName": "Prepare a Sofinfotech Project Enquiry",
+      "identifier": "urn:air:empistotech.com:webmcp:project-enquiry",
+      "displayName": "Prepare an Empistotech Project Enquiry",
       "type": "application/agent-skills+md",
-      "url": "https://vayulogic.netlify.app/agent-skills/project-enquiry/SKILL.md",
-      "description": "Guide an agent in collecting project details and preparing the Sofinfotech enquiry form for the visitor to review and submit.",
+      "url": "https://empistotech.com/agent-skills/project-enquiry/SKILL.md",
+      "description": "Guide an agent in collecting project details and preparing the Empistotech enquiry form for the visitor to review and submit.",
       "capabilities": ["sendProjectEnquiry"],
       "representativeQueries": [
-        "Contact Sofinfotech about a software project",
-        "Ask Sofinfotech for a web development estimate",
+        "Contact Empistotech about a software project",
+        "Ask Empistotech for a web development estimate",
         "Prepare an enquiry about building a mobile app"
       ]
     }

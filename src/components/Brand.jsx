@@ -1,15 +1,12 @@
-import sofinfotechMark from "../assets/sofinfotech-mark.svg";
-
 export function Brand({ className = "" }) {
   return (
     <a
       className={`brand ${className}`.trim()}
       href="#top"
-      aria-label="Sofinfotech — Nurturing Future Innovation"
+      aria-label="Empistotech — Nurturing Future Innovation"
     >
-      <img className="brand-mark" src={sofinfotechMark} alt="" />
       <span className="brand-copy">
-        <span className="brand-name">Sofinfotech</span>
+        <img className="brand-logo" src="/empistotech-logo.svg" alt="Empistotech" />
         <span className="brand-tagline">Nurturing Future Innovation...</span>
       </span>
     </a>

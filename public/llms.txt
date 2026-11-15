@@ -1,31 +1,33 @@
-# Sofinfotech
+# Empistotech
 
 Slogan: Nurturing Future Innovation
 
 ## Overview
-Sofinfotech builds web and mobile products, custom software, and automation for startups and businesses.
+Empistotech builds web and mobile products, custom software, and automation for startups and businesses.
 
 ## Website
-- [Homepage](https://vayulogic.netlify.app/)
-- [Services](https://vayulogic.netlify.app/#services)
-- [Technology Stack](https://vayulogic.netlify.app/#technologies)
-- [Our Work](https://vayulogic.netlify.app/#work)
-- [Contact](https://vayulogic.netlify.app/#contact)
-- [Blog](https://vayulogic.netlify.app/blog)
+- [Homepage](https://empistotech.com/)
+- [About](https://empistotech.com/#about)
+- [Services](https://empistotech.com/#services)
+- [Technology Stack](https://empistotech.com/#technologies)
+- [Our Work](https://empistotech.com/#work)
+- [Industries](https://empistotech.com/#industries)
+- [Contact](https://empistotech.com/#contact)
+- [Blog](https://empistotech.com/blog)
 
 ## Services
-- [Full-Stack Development](https://vayulogic.netlify.app/#services)
-- [Web App Development](https://vayulogic.netlify.app/#services)
-- [Mobile and Desktop App Development](https://vayulogic.netlify.app/#services)
-- [UI/UX Design](https://vayulogic.netlify.app/#services)
-- [API and Backend Development](https://vayulogic.netlify.app/#services)
-- [MVP Development](https://vayulogic.netlify.app/#services)
-- [Tech Consulting](https://vayulogic.netlify.app/#services)
-- [SaaS Product Development](https://vayulogic.netlify.app/#services)
-- [DevOps and Cloud Infrastructure](https://vayulogic.netlify.app/#services)
-- [Custom Business Software](https://vayulogic.netlify.app/#services)
-- [Team Augmentation](https://vayulogic.netlify.app/#services)
-- [Workflow Automation and Integrations](https://vayulogic.netlify.app/#services)
+- [Full-Stack Development](https://empistotech.com/#services)
+- [Web App Development](https://empistotech.com/#services)
+- [Mobile & Desktop App Development](https://empistotech.com/#services)
+- [UI/UX Design](https://empistotech.com/#services)
+- [API & Backend Development](https://empistotech.com/#services)
+- [MVP Development](https://empistotech.com/#services)
+- [Tech Consulting](https://empistotech.com/#services)
+- [SaaS Product Development](https://empistotech.com/#services)
+- [DevOps & Cloud Infrastructure](https://empistotech.com/#services)
+- [Custom Business Software](https://empistotech.com/#services)
+- [Team Augmentation](https://empistotech.com/#services)
+- [Workflow Automation & Integrations](https://empistotech.com/#services)
 
 ## Technologies
 - React, React Native, Next.js, TypeScript
@@ -36,11 +38,11 @@ Sofinfotech builds web and mobile products, custom software, and automation for 
 - OpenAI, TensorFlow, PyTorch, LangChain, Hugging Face
 
 ## Blog
-- [Blog Home](https://vayulogic.netlify.app/blog)
-- [Web App Architecture That Scales Without Chaos](https://vayulogic.netlify.app/blog/web-app-architecture-that-scales-without-chaos)
-- [Why Businesses Need Strong UI/UX Before Launch](https://vayulogic.netlify.app/blog/why-businesses-need-strong-uiux-before-launch)
-- [MVP Development for Startups Without Wasting Time](https://vayulogic.netlify.app/blog/mvp-development-for-startups-without-wasting-time)
-- [AI Tools That Actually Improve Productivity](https://vayulogic.netlify.app/blog/ai-tools-that-actually-improve-productivity)
+- [Blog Home](https://empistotech.com/blog)
+- [Web App Architecture That Scales Without Chaos](https://empistotech.com/blog/web-app-architecture-that-scales-without-chaos)
+- [Why Businesses Need Strong UI/UX Before Launch](https://empistotech.com/blog/why-businesses-need-strong-uiux-before-launch)
+- [MVP Development for Startups Without Wasting Time](https://empistotech.com/blog/mvp-development-for-startups-without-wasting-time)
+- [AI Tools That Actually Improve Productivity](https://empistotech.com/blog/ai-tools-that-actually-improve-productivity)
 
 ## Contact
 - Email: [pwnkumar284@gmail.com](mailto:pwnkumar284@gmail.com)

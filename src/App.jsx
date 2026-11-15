@@ -59,9 +59,9 @@ const prefetchOtherHeroImages = () => {
 const heroImages = [
   {
     image: "/images/hero-640.webp",
-    eyebrow: "Sofinfotech · India",
+    eyebrow: "Empistotech · India",
     title: ["Build software", "that moves", "business forward."],
-    copy: "Sofinfotech delivers professional web development and tailored digital products for lasting business impact.",
+    copy: "Empistotech delivers professional web development and tailored digital products for lasting business impact.",
   },
   {
     image:
@@ -272,7 +272,7 @@ function Hero() {
 function IntroSection() {
   return (
     <section className="intro section-pad reveal-section" id="about">
-      <Eyebrow>Why Sofinfotech</Eyebrow>
+      <Eyebrow>Why Empistotech</Eyebrow>
       <div className="intro-grid">
         <h2>
           Good software
@@ -283,7 +283,7 @@ function IntroSection() {
           <p className="lead">
             The best digital products feel simple because a lot of care went
             into making them that way. As a Web Development Company in Varanasi,
-            Sofinfotech brings strategy, design, and engineering
+            Empistotech brings strategy, design, and engineering
             together to make complex things feel clear.
           </p>
           <TextLink>More about us</TextLink>

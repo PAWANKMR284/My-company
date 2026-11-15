@@ -6,10 +6,18 @@ export function BlogIndexPage() {
   return (
     <>
       <Helmet>
-        <title>Blog | Sofinfotech</title>
+        <title>Blog | Empistotech</title>
+        <link rel="canonical" href="https://empistotech.com/blog" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://empistotech.com/blog" />
+        <meta property="og:title" content="Blog | Empistotech" />
         <meta
           name="description"
-          content="Explore practical insights on architecture, design, startups, and AI from Sofinfotech."
+          content="Explore practical insights on architecture, design, startups, and AI from Empistotech."
+        />
+        <meta
+          property="og:description"
+          content="Explore practical insights on architecture, design, startups, and AI from Empistotech."
         />
       </Helmet>
 

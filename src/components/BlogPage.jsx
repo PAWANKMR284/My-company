@@ -11,9 +11,25 @@ export function BlogPage() {
   return (
     <>
       <Helmet>
-        <title>{currentPost.title} | Sofinfotech</title>
+        <title>{currentPost.title} | Empistotech</title>
+        <link
+          rel="canonical"
+          href={`https://empistotech.com/blog/${currentPost.slug}`}
+        />
         <meta name="description" content={currentPost.excerpt} />
         <meta name="keywords" content={currentPost.tags.join(", ")} />
+        <meta property="og:type" content="article" />
+        <meta
+          property="og:url"
+          content={`https://empistotech.com/blog/${currentPost.slug}`}
+        />
+        <meta property="og:title" content={`${currentPost.title} | Empistotech`} />
+        <meta property="og:description" content={currentPost.excerpt} />
+        <meta property="og:image" content={currentPost.image} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${currentPost.title} | Empistotech`} />
+        <meta name="twitter:description" content={currentPost.excerpt} />
+        <meta name="twitter:image" content={currentPost.image} />
       </Helmet>
 
       <main className="blog-page-shell">
