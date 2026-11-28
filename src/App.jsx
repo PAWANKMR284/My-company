@@ -8,6 +8,7 @@ import { Eyebrow, TextLink } from "./components/Brand";
 import { FaqList } from "./components/FaqList";
 import { IndustryTabs } from "./components/IndustryTabs";
 import { ProjectGrid } from "./components/ProjectGrid";
+import { ProjectEnquiryDialog } from "./components/ProjectEnquiryDialog";
 import { ServiceList } from "./components/ServiceList";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
@@ -850,6 +851,7 @@ function ScrollProgressRail() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [projectDialogOpen, setProjectDialogOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -1008,7 +1010,11 @@ function App() {
         menuOpen={menuOpen}
         onMenuToggle={() => setMenuOpen(!menuOpen)}
         onNavigate={closeMenu}
+        onProjectOpen={() => setProjectDialogOpen(true)}
       />
+      {projectDialogOpen && (
+        <ProjectEnquiryDialog onClose={() => setProjectDialogOpen(false)} />
+      )}
       <main id="main-content" className="site-main">
         <Suspense fallback={null}>
           <Routes>

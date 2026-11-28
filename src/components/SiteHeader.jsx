@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
 import { Brand } from "./Brand";
 
-export function SiteHeader({ menuOpen, onMenuToggle, onNavigate }) {
+export function SiteHeader({
+  menuOpen,
+  onMenuToggle,
+  onNavigate,
+  onProjectOpen,
+}) {
   return (
     <header className="site-header">
       <Brand />
@@ -27,9 +32,16 @@ export function SiteHeader({ menuOpen, onMenuToggle, onNavigate }) {
         <Link to="/blog" onClick={onNavigate}>
           Blog
         </Link>
-        <Link className="nav-contact" to="/#contact" onClick={onNavigate}>
+        <button
+          className="nav-contact"
+          type="button"
+          onClick={() => {
+            onNavigate();
+            onProjectOpen();
+          }}
+        >
           Start a project <span>↗</span>
-        </Link>
+        </button>
       </nav>
     </header>
   );
