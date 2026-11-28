@@ -6,23 +6,48 @@ export function BlogIndexPage() {
   return (
     <>
       <Helmet>
-        <title>Blog | Empistotech</title>
+        <title>Web Development &amp; Product Insights | Empistotech</title>
         <link rel="canonical" href="https://empistotech.com/blog" />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Empistotech" />
         <meta property="og:url" content="https://empistotech.com/blog" />
-        <meta property="og:title" content="Blog | Empistotech" />
+        <meta
+          property="og:title"
+          content="Web Development &amp; Product Insights | Empistotech"
+        />
         <meta
           name="description"
-          content="Explore practical insights on architecture, design, startups, and AI from Empistotech."
+          content="Practical insights on web development, software architecture, UI/UX, startup MVPs, and AI from Empistotech, a Noida-based technology team."
         />
         <meta
           property="og:description"
-          content="Explore practical insights on architecture, design, startups, and AI from Empistotech."
+          content="Practical insights on web development, software architecture, UI/UX, startup MVPs, and AI from Empistotech, a Noida-based technology team."
+        />
+        <meta
+          property="og:image"
+          content="https://empistotech.com/images/empistotech-social-preview.jpg"
+        />
+        <meta
+          property="og:image:alt"
+          content="Empistotech software development team"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Web Development &amp; Product Insights | Empistotech"
+        />
+        <meta
+          name="twitter:description"
+          content="Practical insights on web development, software architecture, UI/UX, startup MVPs, and AI from Empistotech, a Noida-based technology team."
+        />
+        <meta
+          name="twitter:image"
+          content="https://empistotech.com/images/empistotech-social-preview.jpg"
         />
         <meta name="robots" content="index, follow, max-image-preview:large" />
       </Helmet>
 
-      <main className="blog-index-page section-pad">
+      <div className="blog-index-page section-pad">
         <div className="blog-index-header">
           <Link className="text-link blog-back-link" to="/">
             ← Back to home
@@ -44,12 +69,20 @@ export function BlogIndexPage() {
           <div className="blog-index-grid">
             {blogPosts.map((post) => {
               const readingTime = getReadingTime(post);
+              const imageUrl = new URL(post.image);
+              const imageSrcSet = [700, 1200]
+                .map((width) => {
+                  const resizedImageUrl = new URL(imageUrl);
+                  resizedImageUrl.searchParams.set("w", String(width));
+                  return `${resizedImageUrl.href} ${width}w`;
+                })
+                .join(", ");
 
               return (
                 <article className="blog-index-card" key={post.slug}>
                   <img
                     src={post.image}
-                    srcSet={`${post.image}&w=700 700w, ${post.image}&w=1200 1200w`}
+                    srcSet={imageSrcSet}
                     sizes="(max-width: 760px) 100vw, 50vw"
                     alt={post.title}
                     className="blog-index-image"
@@ -72,7 +105,7 @@ export function BlogIndexPage() {
             })}
           </div>
         )}
-      </main>
+      </div>
     </>
   );
 }

@@ -5,11 +5,15 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^empistotech\.com$ [NC]
 RewriteRule ^ https://empistotech.com%{REQUEST_URI} [R=301,L]
 
-# Known React routes
+# Canonical routes are served from prerendered HTML while keeping clean URLs.
+RewriteRule ^service-areas/$ /service-areas [R=301,L]
+RewriteRule ^blog/$ /blog [R=301,L]
+RewriteRule ^blog/(web-app-architecture-that-scales-without-chaos|why-businesses-need-strong-uiux-before-launch|mvp-development-for-startups-without-wasting-time|ai-tools-that-actually-improve-productivity)/$ /blog/$1 [R=301,L]
+RewriteRule ^service-areas$ /service-areas.html [L]
+RewriteRule ^blog$ /blog.html [L]
+RewriteRule ^blog/(web-app-architecture-that-scales-without-chaos|why-businesses-need-strong-uiux-before-launch|mvp-development-for-startups-without-wasting-time|ai-tools-that-actually-improve-productivity)$ /blog-articles/$1.html [L]
+
+# Keep real files/directories and unknown paths on normal server handling.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
-
-RewriteRule ^service-areas/?$ /index.html [L]
-RewriteRule ^blog/?$ /index.html [L]
-RewriteRule ^blog/(web-app-architecture-that-scales-without-chaos|why-businesses-need-strong-uiux-before-launch|mvp-development-for-startups-without-wasting-time|ai-tools-that-actually-improve-productivity)/?$ /index.html [L]

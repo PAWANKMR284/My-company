@@ -1,15 +1,17 @@
+import { Link } from "react-router-dom";
+
 export function Brand({ className = "" }) {
   return (
-    <a
+    <Link
       className={`brand ${className}`.trim()}
-      href="#top"
+      to="/#top"
       aria-label="Empistotech — Nurturing Future Innovation"
     >
       <span className="brand-copy">
         <img className="brand-logo" src="/empistotech-logo.svg" alt="Empistotech" />
         <span className="brand-tagline">Nurturing Future Innovation...</span>
       </span>
-    </a>
+    </Link>
   );
 }
 

@@ -13,7 +13,7 @@ export function BlogPage() {
           <title>Article Not Found | Empistotech</title>
           <meta name="robots" content="noindex, follow" />
         </Helmet>
-        <main className="blog-index-page section-pad">
+        <div className="blog-index-page section-pad">
           <div className="blog-index-header">
             <Link className="text-link blog-back-link" to="/blog">
               ← Back to blog
@@ -22,7 +22,7 @@ export function BlogPage() {
             <h1>Article not found</h1>
             <p>The article you requested does not exist or may have moved.</p>
           </div>
-        </main>
+        </div>
       </>
     );
   }
@@ -54,15 +54,15 @@ export function BlogPage() {
   return (
     <>
       <Helmet>
-        <title>{currentPost.title} | Empistotech</title>
+        <title>{`${currentPost.title} | Empistotech`}</title>
         <link
           rel="canonical"
           href={canonicalUrl}
         />
         <meta name="description" content={currentPost.excerpt} />
-        <meta name="keywords" content={currentPost.tags.join(", ")} />
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Empistotech" />
         <meta
           property="og:url"
           content={canonicalUrl}
@@ -70,16 +70,18 @@ export function BlogPage() {
         <meta property="og:title" content={`${currentPost.title} | Empistotech`} />
         <meta property="og:description" content={currentPost.excerpt} />
         <meta property="og:image" content={currentPost.image} />
+        <meta property="og:image:alt" content={currentPost.title} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${currentPost.title} | Empistotech`} />
         <meta name="twitter:description" content={currentPost.excerpt} />
         <meta name="twitter:image" content={currentPost.image} />
+        <meta name="twitter:image:alt" content={currentPost.title} />
         <script type="application/ld+json">
           {JSON.stringify(articleSchema)}
         </script>
       </Helmet>
 
-      <main className="blog-page-shell">
+      <div className="blog-page-shell">
         <div className="blog-page-header section-pad">
           <Link className="text-link blog-back-link" to="/">
             ← Back to home
@@ -93,6 +95,7 @@ export function BlogPage() {
                 month: "long",
                 day: "numeric",
                 year: "numeric",
+                timeZone: "UTC",
               })}
             </span>
             <span>{readingTime} min read</span>
@@ -117,7 +120,7 @@ export function BlogPage() {
             ))}
           </div>
         </article>
-      </main>
+      </div>
     </>
   );
 }

@@ -658,7 +658,7 @@ function NotFoundPage() {
         <title>Page Not Found | Empistotech</title>
         <meta name="robots" content="noindex, follow" />
       </Helmet>
-      <main className="blog-index-page section-pad">
+      <div className="blog-index-page section-pad">
         <div className="blog-index-header">
           <span className="eyebrow blog-eyebrow">404</span>
           <h1>Page not found</h1>
@@ -667,7 +667,7 @@ function NotFoundPage() {
             Back to home
           </Link>
         </div>
-      </main>
+      </div>
     </>
   );
 }
