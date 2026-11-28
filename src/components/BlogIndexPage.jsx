@@ -19,6 +19,7 @@ export function BlogIndexPage() {
           property="og:description"
           content="Explore practical insights on architecture, design, startups, and AI from Empistotech."
         />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
       </Helmet>
 
       <main className="blog-index-page section-pad">

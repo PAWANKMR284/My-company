@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <title>AI workflow dashboard demo</title>
+  <desc>An AI assistant interface that summarizes customer feedback, highlights themes, and prepares insights for review.</desc>
+  <rect width="640" height="480" fill="#e8e4dc"/>
+  <rect x="28" y="24" width="584" height="432" rx="18" fill="#fff" stroke="#d7d2ca"/>
+  <path d="M46 24h548a18 18 0 0 1 18 18v22H28V42a18 18 0 0 1 18-18Z" fill="#101b28"/>
+  <circle cx="50" cy="43" r="5" fill="#ff7a38"/>
+  <circle cx="68" cy="43" r="5" fill="#d9ff55"/>
+  <circle cx="86" cy="43" r="5" fill="#8c9ba6"/>
+  <rect x="150" y="35" width="338" height="16" rx="8" fill="#263544"/>
+  <path d="M28 64h138v392H46a18 18 0 0 1-18-18Z" fill="#101b28"/>
+  <circle cx="57" cy="96" r="15" fill="#ff7a38"/>
+  <path d="M51 96h12M57 90v12" stroke="#101b28" stroke-width="2"/>
+  <text x="82" y="100" fill="#f3f0e8" font-family="Arial,sans-serif" font-size="13" font-weight="700">WORKFLOW AI</text>
+  <rect x="46" y="126" width="102" height="26" rx="8" fill="#263544"/>
+  <text x="58" y="143" fill="#f3f0e8" font-family="Arial,sans-serif" font-size="10">Overview</text>
+  <text x="58" y="184" fill="#aab4b9" font-family="Arial,sans-serif" font-size="10">Projects</text>
+  <text x="58" y="218" fill="#aab4b9" font-family="Arial,sans-serif" font-size="10">Knowledge</text>
+  <text x="58" y="252" fill="#aab4b9" font-family="Arial,sans-serif" font-size="10">Settings</text>
+  <rect x="166" y="64" width="446" height="392" fill="#faf9f6"/>
+  <text x="192" y="99" fill="#101b28" font-family="Arial,sans-serif" font-size="19" font-weight="700">Customer feedback</text>
+  <text x="192" y="120" fill="#6c7780" font-family="Arial,sans-serif" font-size="10">AI-assisted analysis · Updated just now</text>
+  <rect x="492" y="82" width="94" height="25" rx="12" fill="#e8f4d0"/>
+  <circle cx="507" cy="94" r="4" fill="#5b8123"/>
+  <text x="516" y="98" fill="#456319" font-family="Arial,sans-serif" font-size="9" font-weight="700">READY TO REVIEW</text>
+  <rect x="192" y="142" width="394" height="72" rx="10" fill="#fff" stroke="#e0ded8"/>
+  <circle cx="214" cy="177" r="12" fill="#f3f0e8"/>
+  <path d="M208 177h12M214 171v12" stroke="#b34b1a" stroke-width="2"/>
+  <text x="236" y="173" fill="#56626d" font-family="Arial,sans-serif" font-size="10">Summarize recent support conversations</text>
+  <text x="236" y="191" fill="#56626d" font-family="Arial,sans-serif" font-size="10">and identify the most common product requests.</text>
+  <rect x="192" y="230" width="394" height="164" rx="10" fill="#fff" stroke="#e0ded8"/>
+  <circle cx="218" cy="258" r="13" fill="#101b28"/>
+  <path d="m213 258 4 4 7-9" fill="none" stroke="#d9ff55" stroke-width="2"/>
+  <text x="241" y="262" fill="#101b28" font-family="Arial,sans-serif" font-size="12" font-weight="700">Key insights</text>
+  <rect x="206" y="280" width="8" height="8" rx="4" fill="#ff7a38"/>
+  <text x="224" y="288" fill="#35424c" font-family="Arial,sans-serif" font-size="10">Faster onboarding is the top request</text>
+  <rect x="206" y="308" width="8" height="8" rx="4" fill="#d9ff55"/>
+  <text x="224" y="316" fill="#35424c" font-family="Arial,sans-serif" font-size="10">Customers value clearer progress updates</text>
+  <rect x="206" y="336" width="8" height="8" rx="4" fill="#b6ddff"/>
+  <text x="224" y="344" fill="#35424c" font-family="Arial,sans-serif" font-size="10">Mobile usability is a recurring theme</text>
+  <rect x="192" y="408" width="108" height="27" rx="13" fill="#101b28"/>
+  <text x="211" y="426" fill="#f3f0e8" font-family="Arial,sans-serif" font-size="10" font-weight="700">Review summary</text>
+  <text x="534" y="426" fill="#b34b1a" font-family="Arial,sans-serif" font-size="10">Edit output</text>
+</svg>

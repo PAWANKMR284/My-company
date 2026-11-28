@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import "./App.css";
 import { BlogSection } from "./components/BlogSection";
 import { ContactForm } from "./components/ContactForm";
@@ -22,22 +23,19 @@ const BlogPage = lazy(() =>
     default: Page,
   })),
 );
+const ServiceAreasPage = lazy(() =>
+  import("./components/ServiceAreasPage").then(({ ServiceAreasPage: Page }) => ({
+    default: Page,
+  })),
+);
 
 const heroImageWidths = [480, 640, 960, 1440];
 const heroImageUrl = (image, width, format = "webp") =>
-  image.startsWith("/")
-    ? image.replace(/-\d+\.\w+$/, `-${width}.${format}`)
-    : `${image}&w=${width}&q=45`;
+  image.replace(/-\d+\.\w+$/, `-${width}.${format}`);
 const heroImageSrcSet = (image, format = "webp") =>
   heroImageWidths
     .map((width) => `${heroImageUrl(image, width, format)} ${width}w`)
     .join(", ");
-const heroThumbnailSrcSet = (image) =>
-  image.startsWith("/")
-    ? heroImageSrcSet(image, "avif")
-    : [320, 480, 640]
-        .map((width) => `${image}&w=${width}&q=35 ${width}w`)
-        .join(", ");
 let heroImagesPrefetched = false;
 
 const prefetchOtherHeroImages = () => {
@@ -45,37 +43,61 @@ const prefetchOtherHeroImages = () => {
   heroImagesPrefetched = true;
 
   window.setTimeout(() => {
-    heroImages.slice(1).forEach(({ image }) => {
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
+    heroImages.slice(1).forEach(({ image, mobileImage }) => {
       const imageHint = new Image();
       imageHint.fetchPriority = "low";
       imageHint.decoding = "async";
-      imageHint.sizes = "100vw";
-      imageHint.srcset = heroImageSrcSet(image);
-      imageHint.src = heroImageUrl(image, 960);
+      if (isMobile) {
+        imageHint.src = mobileImage;
+      } else {
+        imageHint.sizes = "100vw";
+        imageHint.srcset = heroImageSrcSet(image, "avif");
+        imageHint.src = heroImageUrl(image, 960, "avif");
+      }
     });
   }, 1000);
 };
 
 const heroImages = [
   {
-    image: "/images/hero-640.webp",
+    image: "/images/custom-software-development-team-960.webp",
+    mobileImage: "/images/custom-software-development-team-mobile.avif",
+    imageAlt: "Software developers collaborating on a digital product",
     eyebrow: "Empistotech · India",
     title: ["Build software", "that moves", "business forward."],
     copy: "Empistotech delivers professional web development and tailored digital products for lasting business impact.",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&fm=webp",
+    image: "/images/web-development-workspace-960.webp",
+    mobileImage: "/images/web-development-workspace-mobile.avif",
+    imageAlt: "Web developer writing code at a laptop in a bright workspace",
     eyebrow: "Custom Web Development Services · Together",
     title: ["Turn ideas", "into useful", "experiences."],
     copy: "From the first sketch to the final release, we create responsive web design and digital products ready to grow.",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&fm=webp",
+    image: "/images/technology-consulting-team-960.webp",
+    mobileImage: "/images/technology-consulting-team-mobile.avif",
+    imageAlt: "Technology consultants discussing a project around a table",
     eyebrow: "IT Consultancy Solutions for bold teams",
     title: ["Make progress", "feel", "remarkable."],
-    copy: "Senior thinking and thoughtful technology help your team move faster with practical software solutions in Delhi and beyond.",
+    copy: "Senior thinking and thoughtful technology help your team move faster with practical software solutions from Noida to teams across India.",
+  },
+];
+
+const heroDemos = [
+  {
+    image: "/images/website-development-demo.svg",
+    alt: "Website demo with a responsive landing page, navigation, and service cards",
+  },
+  {
+    image: "/images/ai-workflow-demo.svg",
+    alt: "AI workflow demo summarizing customer feedback into useful insights",
+  },
+  {
+    image: "/images/mobile-app-demo.svg",
+    alt: "Mobile app demo showing a dashboard, activity summary, and task list",
   },
 ];
 
@@ -141,34 +163,29 @@ function Hero() {
 
   return (
     <section className="hero section-pad" id="top">
-      <div className="hero-background" aria-hidden="true">
+      <div className="hero-background">
         {heroImages.map(
-          ({ image }, index) =>
+          ({ image, mobileImage, imageAlt }, index) =>
             index === activeImage && (
               <picture key={image}>
-                {image.startsWith("/") && (
-                  <>
-                    <source
-                      media="(max-width: 760px)"
-                      type="image/avif"
-                      srcSet="/images/hero-mobile.avif"
-                    />
-                    <source
-                      media="(min-width: 761px)"
-                      type="image/avif"
-                      srcSet={heroImageSrcSet(image, "avif")}
-                      sizes="100vw"
-                    />
-                  </>
-                )}
+                <source
+                  media="(max-width: 760px)"
+                  type="image/avif"
+                  srcSet={mobileImage}
+                />
+                <source
+                  type="image/avif"
+                  srcSet={heroImageSrcSet(image, "avif")}
+                  sizes="100vw"
+                />
                 <img
                   className={`is-active${hasChangedSlide ? "" : " is-initial"}`}
                   src={heroImageUrl(image, 960)}
                   srcSet={heroImageSrcSet(image)}
                   sizes="100vw"
-                  alt=""
-                  width="1800"
-                  height="1200"
+                  alt={imageAlt}
+                  width="1440"
+                  height="960"
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
@@ -178,38 +195,23 @@ function Hero() {
             ),
         )}
       </div>
-      <div className="hero-side-art" aria-hidden="true">
-        <span className="hero-orbit hero-orbit-one" />
-        <span className="hero-orbit hero-orbit-two" />
-        {heroImages.map(({ image }, index) => (
+      <div className="hero-side-art">
+        <span className="hero-orbit hero-orbit-one" aria-hidden="true" />
+        <span className="hero-orbit hero-orbit-two" aria-hidden="true" />
+        {heroDemos.map(({ image, alt }, index) => (
           <figure
             className={`hero-float-card hero-float-card-${index + 1}`}
             data-parallax={18 + index * 12}
             key={image}
           >
-            <picture>
-              {image.startsWith("/") && (
-                <source
-                  type="image/avif"
-                  srcSet={heroThumbnailSrcSet(image)}
-                  sizes="(max-width: 760px) 32vw, 18vw"
-                />
-              )}
-              <img
-                src={heroImageUrl(image, image.startsWith("/") ? 480 : 320)}
-                srcSet={
-                  image.startsWith("/")
-                    ? heroImageSrcSet(image)
-                    : heroThumbnailSrcSet(image)
-                }
-                sizes="(max-width: 760px) 32vw, 18vw"
-                alt=""
-                width="640"
-                height="480"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
+            <img
+              src={image}
+              alt={alt}
+              width="640"
+              height="480"
+              loading="lazy"
+              decoding="async"
+            />
           </figure>
         ))}
       </div>
@@ -272,21 +274,57 @@ function Hero() {
 function IntroSection() {
   return (
     <section className="intro section-pad reveal-section" id="about">
-      <Eyebrow>Why Empistotech</Eyebrow>
       <div className="intro-grid">
-        <h2>
-          Good software
-          <br />
-          starts with <em>clarity.</em>
-        </h2>
-        <div>
-          <p className="lead">
-            The best digital products feel simple because a lot of care went
-            into making them that way. As a Web Development Company in Varanasi,
-            Empistotech brings strategy, design, and engineering
-            together to make complex things feel clear.
+        <div className="intro-heading">
+          <Eyebrow>Why Empistotech</Eyebrow>
+          <h2>
+            Software built
+            <br />
+            with <em>clarity.</em>
+          </h2>
+          <p className="intro-location">
+            <span className="intro-location-dot" aria-hidden="true" />
+            Based in Noida, India
           </p>
-          <TextLink>More about us</TextLink>
+        </div>
+        <div className="intro-story">
+          <p className="lead">
+            Empistotech is a Noida-based software and digital product partner.
+            We help teams turn complex ideas into useful websites, software,
+            and mobile apps through clear strategy, thoughtful design, and
+            dependable engineering.
+          </p>
+          <ul className="intro-capabilities" aria-label="How we help">
+            <li>
+              <span>01</span>
+              <div>
+                <h3>Strategy &amp; direction</h3>
+                <p>Define the right problem, scope, and product roadmap.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <h3>Design &amp; engineering</h3>
+                <p>Build clear, accessible digital experiences.</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <h3>Launch &amp; growth</h3>
+                <p>Ship confidently and keep improving after launch.</p>
+              </div>
+            </li>
+          </ul>
+          <div className="intro-actions">
+            <TextLink className="intro-link" href="#services">
+              Explore our services
+            </TextLink>
+            <Link to="/service-areas" className="intro-coverage-link">
+              Areas we serve <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>
@@ -550,6 +588,54 @@ function ContactSection() {
 function HomePage() {
   return (
     <>
+      <Helmet>
+        <title>Web &amp; Software Development in Noida | Empistotech</title>
+        <link rel="canonical" href="https://empistotech.com/" />
+        <meta
+          name="description"
+          content="Noida-based Empistotech builds websites, custom software, and mobile apps for businesses in Delhi NCR, Varanasi, Prayagraj, and across India."
+        />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://empistotech.com/" />
+        <meta
+          property="og:title"
+          content="Web &amp; Software Development in Noida | Empistotech"
+        />
+        <meta
+          property="og:description"
+          content="Noida-based Empistotech builds websites, custom software, and mobile apps for businesses in Delhi NCR, Varanasi, Prayagraj, and across India."
+        />
+        <meta
+          property="og:image"
+          content="https://empistotech.com/images/empistotech-social-preview.jpg"
+        />
+        <meta
+          property="og:image:alt"
+          content="Software developers collaborating on a digital product"
+        />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:site_name" content="Empistotech" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Web &amp; Software Development in Noida | Empistotech"
+        />
+        <meta
+          name="twitter:description"
+          content="Noida-based Empistotech builds websites, custom software, and mobile apps for businesses across India."
+        />
+        <meta
+          name="twitter:image"
+          content="https://empistotech.com/images/empistotech-social-preview.jpg"
+        />
+        <meta
+          name="twitter:image:alt"
+          content="Software developers collaborating on a digital product"
+        />
+      </Helmet>
       <Hero />
       <IntroSection />
       <ServicesSection />
@@ -560,6 +646,27 @@ function HomePage() {
       <BlogSection />
       <FaqSection />
       <ContactSection />
+    </>
+  );
+}
+
+function NotFoundPage() {
+  return (
+    <>
+      <Helmet>
+        <title>Page Not Found | Empistotech</title>
+        <meta name="robots" content="noindex, follow" />
+      </Helmet>
+      <main className="blog-index-page section-pad">
+        <div className="blog-index-header">
+          <span className="eyebrow blog-eyebrow">404</span>
+          <h1>Page not found</h1>
+          <p>The page you requested does not exist or may have moved.</p>
+          <Link className="text-link blog-back-link" to="/">
+            Back to home
+          </Link>
+        </div>
+      </main>
     </>
   );
 }
@@ -774,7 +881,6 @@ function App() {
       ".reveal-section .contact-form",
       ".reveal-section .section-heading > .text-link",
       ".site-footer .footer-main > div",
-      ".site-footer .footer-bottom",
       ".blog-page-header",
       ".blog-index-header",
       ".blog-index-card",
@@ -799,7 +905,7 @@ function App() {
       (entries) => {
         entries.forEach(({ target, isIntersecting }) => {
           if (isIntersecting) {
-            animateHeadingLetters(target);
+            markHeadingReady(target);
             headingObserver.unobserve(target);
           }
         });
@@ -807,7 +913,7 @@ function App() {
       { rootMargin: "120px 0px 120px 0px" },
     );
 
-    const animateHeadingLetters = (heading) => {
+    const markHeadingReady = (heading) => {
       if (heading.dataset.lettersReady) return;
 
       heading.dataset.lettersReady = "true";
@@ -817,37 +923,6 @@ function App() {
           heading.textContent.replace(/\s+/g, " ").trim(),
         );
       }
-
-      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-      const textNodes = [];
-      while (walker.nextNode()) {
-        if (walker.currentNode.textContent.trim()) {
-          textNodes.push(walker.currentNode);
-        }
-      }
-
-      let wordIndex = 0;
-      textNodes.forEach((textNode) => {
-        const fragment = document.createDocumentFragment();
-        textNode.textContent.split(/(\s+)/u).forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/u.test(part)) {
-            fragment.appendChild(document.createTextNode(part));
-            return;
-          }
-
-          const word = document.createElement("span");
-          word.className = "headline-word";
-          word.style.setProperty(
-            "--word-delay",
-            `${Math.min(wordIndex, 4) * 75}ms`,
-          );
-          word.textContent = part;
-          wordIndex += 1;
-          fragment.appendChild(word);
-        });
-        textNode.parentNode.replaceChild(fragment, textNode);
-      });
     };
 
     const registerTarget = (target) => {
@@ -940,12 +1015,15 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/blog" element={<BlogIndexPage />} />
             <Route path="/blog/:slug" element={<BlogPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="/service-areas" element={<ServiceAreasPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </main>
       {location.pathname === "/" && <ScrollProgressRail />}
-      {location.pathname === "/" && <SiteFooter />}
+      {(location.pathname === "/" || location.pathname === "/service-areas") && (
+        <SiteFooter />
+      )}
       {location.pathname.startsWith("/blog") && <SiteFooter />}
     </div>
   );

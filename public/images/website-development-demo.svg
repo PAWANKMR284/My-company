@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <title>Website development demo</title>
+  <desc>A responsive business website landing page with navigation, a clear headline, and service cards.</desc>
+  <rect width="640" height="480" fill="#e8e4dc"/>
+  <rect x="28" y="24" width="584" height="432" rx="18" fill="#fff" stroke="#d7d2ca"/>
+  <path d="M46 24h548a18 18 0 0 1 18 18v22H28V42a18 18 0 0 1 18-18Z" fill="#101b28"/>
+  <circle cx="50" cy="43" r="5" fill="#ff7a38"/>
+  <circle cx="68" cy="43" r="5" fill="#d9ff55"/>
+  <circle cx="86" cy="43" r="5" fill="#8c9ba6"/>
+  <rect x="150" y="35" width="338" height="16" rx="8" fill="#263544"/>
+  <rect x="44" y="64" width="552" height="54" fill="#fff"/>
+  <circle cx="72" cy="91" r="13" fill="#ff7a38"/>
+  <path d="M66 91h12M72 85v12" stroke="#101b28" stroke-width="2"/>
+  <text x="94" y="95" fill="#101b28" font-family="Arial,sans-serif" font-size="16" font-weight="700">NORTHSTAR</text>
+  <text x="380" y="94" fill="#56626d" font-family="Arial,sans-serif" font-size="10">Work</text>
+  <text x="420" y="94" fill="#56626d" font-family="Arial,sans-serif" font-size="10">Services</text>
+  <text x="474" y="94" fill="#56626d" font-family="Arial,sans-serif" font-size="10">About</text>
+  <rect x="44" y="118" width="552" height="194" rx="4" fill="#101b28"/>
+  <circle cx="532" cy="166" r="78" fill="#ff7a38"/>
+  <circle cx="532" cy="166" r="48" fill="#d9ff55"/>
+  <text x="72" y="164" fill="#ff9b67" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2">DIGITAL STUDIO</text>
+  <text x="72" y="202" fill="#f3f0e8" font-family="Arial,sans-serif" font-size="28" font-weight="700">Digital experiences,</text>
+  <text x="72" y="235" fill="#f3f0e8" font-family="Arial,sans-serif" font-size="28" font-weight="700">built to move business.</text>
+  <text x="72" y="260" fill="#c6ced2" font-family="Arial,sans-serif" font-size="11">A clear, responsive website designed around your goals.</text>
+  <rect x="72" y="276" width="112" height="25" rx="12" fill="#d9ff55"/>
+  <text x="88" y="293" fill="#101b28" font-family="Arial,sans-serif" font-size="10" font-weight="700">Explore services</text>
+  <rect x="44" y="328" width="170" height="98" rx="10" fill="#f3f0e8"/>
+  <rect x="228" y="328" width="170" height="98" rx="10" fill="#f3f0e8"/>
+  <rect x="412" y="328" width="184" height="98" rx="10" fill="#f3f0e8"/>
+  <circle cx="68" cy="354" r="10" fill="#ff7a38"/>
+  <circle cx="252" cy="354" r="10" fill="#d9ff55"/>
+  <circle cx="436" cy="354" r="10" fill="#b6ddff"/>
+  <text x="86" y="358" fill="#101b28" font-family="Arial,sans-serif" font-size="11" font-weight="700">Web design</text>
+  <text x="270" y="358" fill="#101b28" font-family="Arial,sans-serif" font-size="11" font-weight="700">Development</text>
+  <text x="454" y="358" fill="#101b28" font-family="Arial,sans-serif" font-size="11" font-weight="700">Product strategy</text>
+  <path d="M62 380h124M62 392h92M246 380h125M246 392h105M430 380h145M430 392h116" stroke="#b8b7b0" stroke-width="4" stroke-linecap="round"/>
+</svg>

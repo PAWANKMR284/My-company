@@ -4,9 +4,52 @@ import { blogPosts, getReadingTime } from "../data/blogPosts";
 
 export function BlogPage() {
   const { slug } = useParams();
-  const currentPost =
-    blogPosts.find((post) => post.slug === slug) || blogPosts[0];
+  const currentPost = blogPosts.find((post) => post.slug === slug);
+
+  if (!currentPost) {
+    return (
+      <>
+        <Helmet>
+          <title>Article Not Found | Empistotech</title>
+          <meta name="robots" content="noindex, follow" />
+        </Helmet>
+        <main className="blog-index-page section-pad">
+          <div className="blog-index-header">
+            <Link className="text-link blog-back-link" to="/blog">
+              ← Back to blog
+            </Link>
+            <span className="eyebrow blog-eyebrow">404</span>
+            <h1>Article not found</h1>
+            <p>The article you requested does not exist or may have moved.</p>
+          </div>
+        </main>
+      </>
+    );
+  }
+
   const readingTime = getReadingTime(currentPost);
+  const canonicalUrl = `https://empistotech.com/blog/${currentPost.slug}`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: currentPost.title,
+    description: currentPost.excerpt,
+    image: currentPost.image,
+    author: {
+      "@type": "Person",
+      name: currentPost.author,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Empistotech",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://empistotech.com/empistotech-logo.svg",
+      },
+    },
+    datePublished: currentPost.publishedAt,
+    mainEntityOfPage: canonicalUrl,
+  };
 
   return (
     <>
@@ -14,14 +57,15 @@ export function BlogPage() {
         <title>{currentPost.title} | Empistotech</title>
         <link
           rel="canonical"
-          href={`https://empistotech.com/blog/${currentPost.slug}`}
+          href={canonicalUrl}
         />
         <meta name="description" content={currentPost.excerpt} />
         <meta name="keywords" content={currentPost.tags.join(", ")} />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta property="og:type" content="article" />
         <meta
           property="og:url"
-          content={`https://empistotech.com/blog/${currentPost.slug}`}
+          content={canonicalUrl}
         />
         <meta property="og:title" content={`${currentPost.title} | Empistotech`} />
         <meta property="og:description" content={currentPost.excerpt} />
@@ -30,6 +74,9 @@ export function BlogPage() {
         <meta name="twitter:title" content={`${currentPost.title} | Empistotech`} />
         <meta name="twitter:description" content={currentPost.excerpt} />
         <meta name="twitter:image" content={currentPost.image} />
+        <script type="application/ld+json">
+          {JSON.stringify(articleSchema)}
+        </script>
       </Helmet>
 
       <main className="blog-page-shell">
