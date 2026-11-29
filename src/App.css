@@ -29,6 +29,7 @@ button, input, textarea { font: inherit; }
 .blog-card-footer { align-items: center; display: flex; justify-content: space-between; margin-top: auto; }
 .blog-card-footer span { color: rgba(16, 27, 40, .7); font-size: 13px; }
 .blog-card-footer a, .blog-read-link { color: var(--ink); font-weight: 700; }
+.blog-feed-status { color: rgba(16, 27, 40, .72); grid-column: 1 / -1; margin: 0 0 18px; }
 .blog-page-shell, .blog-index-page { background: #f6f1ea; color: var(--ink); min-height: 100vh; padding-top: 140px; }
 .blog-page-header, .blog-index-header { max-width: 980px; margin: 0 auto 36px; }
 .blog-back-link { display: inline-block; margin-bottom: 26px; }
