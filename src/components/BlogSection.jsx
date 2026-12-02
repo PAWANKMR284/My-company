@@ -1,70 +1,68 @@
 import { Link } from "react-router-dom";
-import { formatWordPressDate } from "../data/wordpressPosts";
-import { useWordPressPosts } from "../hooks/useWordPressPosts";
+import { blogPosts, getReadingTime } from "../data/blogPosts";
+
+function formatPostDate(date) {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-IN", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
 
 export function BlogSection() {
-  const { posts, feedError } = useWordPressPosts();
-  const latestPosts = posts.slice(0, 3);
+  const latestPosts = blogPosts.slice(0, 3);
 
   return (
     <section className="blog-section section-pad reveal-section" id="blog">
       <div className="section-heading blog-heading">
         <div>
-          <span className="eyebrow blog-eyebrow">Latest insights</span>
+          <span className="eyebrow blog-eyebrow">Product engineering insights</span>
           <h2>
-            Blog &amp; ideas
+            Ideas for building
             <br />
-            <em>worth reading.</em>
+            <em>better software.</em>
           </h2>
         </div>
         <Link className="text-link blog-link" to="/blog">
-          View all posts
+          View all insights
         </Link>
       </div>
 
-      {feedError && (
-        <p className="blog-feed-status" role="status">
-          Showing the latest saved posts. The live WordPress feed could not be
-          refreshed.
-        </p>
-      )}
       <div className="blog-grid">
-        {latestPosts.length === 0 ? (
-          <p className="blog-feed-status">No published posts yet.</p>
-        ) : (
-          latestPosts.map((post) => (
-            <article className="blog-card" key={post.slug}>
-              {post.image && (
-                <div className="blog-card-image-wrap">
-                  <img
-                    src={post.image}
-                    sizes="(max-width: 760px) 100vw, 33vw"
-                    alt={post.imageAlt || post.title}
-                    className="blog-card-image"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              )}
-              <div className="blog-card-body">
-                <div className="blog-meta-row">
-                  <span className="blog-category">{post.category}</span>
-                  <span className="blog-read-time">
-                    {formatWordPressDate(post.publishedAt)}
-                  </span>
-                </div>
-                <h3>{post.title}</h3>
-                <p>{post.excerpt}</p>
-                <div className="blog-card-footer">
-                  <span>{post.author}</span>
-                  <a href={post.link} target="_blank" rel="noopener noreferrer">
-                    Read post <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
+        {latestPosts.map((post) => (
+          <article className="blog-card" key={post.slug}>
+            <Link to={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}>
+              <div className="blog-card-image-wrap">
+                <img
+                  src={post.image}
+                  alt=""
+                  className="blog-card-image"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-            </article>
-          ))
-        )}
+            </Link>
+            <div className="blog-card-body">
+              <div className="blog-meta-row">
+                <span className="blog-category">{post.category}</span>
+                <span className="blog-read-time">
+                  {formatPostDate(post.publishedAt)}
+                </span>
+              </div>
+              <h3>
+                <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+              </h3>
+              <p>{post.excerpt}</p>
+              <div className="blog-card-footer">
+                <span>{getReadingTime(post)} min read</span>
+                <Link to={`/blog/${post.slug}`}>
+                  Read insight <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

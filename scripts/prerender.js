@@ -8,6 +8,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { StaticRouter } from "react-router-dom";
 import { createServer } from "vite";
 import { blogPosts } from "../src/data/blogPosts.js";
+import { servicePages } from "../src/data/servicePages.js";
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const outputDirectory = path.join(projectRoot, "dist");
@@ -18,6 +19,10 @@ const routes = [
   ...blogPosts.map(({ slug }) => ({
     path: `/blog/${slug}`,
     output: `blog-articles/${slug}.html`,
+  })),
+  ...servicePages.map(({ slug }) => ({
+    path: `/services/${slug}`,
+    output: `service-pages/${slug}.html`,
   })),
 ];
 

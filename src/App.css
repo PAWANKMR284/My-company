@@ -1104,3 +1104,271 @@ h1, h2, h3, p { margin-top: 0; }.hero h1 { font-size: clamp(64px, 9.5vw, 145px);
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.service-detail-page {
+  background: #f8f7f2;
+  color: var(--ink);
+}
+.service-detail-hero {
+  background: #fff;
+  padding-bottom: 100px;
+  padding-top: 168px;
+}
+.service-detail-back {
+  margin-bottom: 38px;
+}
+.service-detail-hero > .eyebrow,
+.service-detail-deliverables .eyebrow,
+.service-detail-faq .eyebrow,
+.service-detail-related > .eyebrow {
+  color: var(--accent);
+}
+.service-detail-hero h1 {
+  font-size: clamp(48px, 7vw, 92px);
+  letter-spacing: -.085em;
+  line-height: .96;
+  margin: 0;
+  max-width: 1100px;
+}
+.service-detail-intro {
+  align-items: start;
+  display: grid;
+  gap: clamp(32px, 7vw, 100px);
+  grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr);
+  margin-top: 34px;
+  max-width: 1050px;
+}
+.service-detail-intro > p {
+  color: rgba(16, 27, 40, .78);
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.7;
+  margin: 0;
+}
+.service-detail-intro aside {
+  background: #f8f7f2;
+  border-left: 3px solid var(--accent-bright);
+  padding: 22px 24px;
+}
+.service-detail-intro aside > span {
+  color: var(--accent);
+  font: 700 10px 'DM Mono', monospace;
+  letter-spacing: .1em;
+}
+.service-detail-intro aside p {
+  color: rgba(16, 27, 40, .75);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+.service-detail-cta {
+  align-items: center;
+  background: var(--ink);
+  color: #fff;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 18px;
+  margin-top: 30px;
+  padding: 16px 20px;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.service-detail-cta span {
+  color: var(--lime);
+  font-size: 18px;
+}
+.service-detail-cta:hover,
+.service-detail-cta:focus-visible {
+  background: #263544;
+  transform: translateY(-2px);
+}
+.service-detail-deliverables {
+  align-items: start;
+  background: #f1e4dc;
+  display: grid;
+  gap: clamp(32px, 7vw, 100px);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+}
+.service-detail-deliverables h2,
+.service-detail-related h2 {
+  font-size: clamp(38px, 5vw, 64px);
+  letter-spacing: -.08em;
+  line-height: .98;
+  margin: 0;
+}
+.service-detail-deliverables ul {
+  border-top: 1px solid rgba(16, 27, 40, .24);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.service-detail-deliverables li {
+  border-bottom: 1px solid rgba(16, 27, 40, .24);
+  font-size: 15px;
+  line-height: 1.55;
+  padding: 17px 0;
+}
+.service-detail-content {
+  background: #fff;
+}
+.service-detail-content > section {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 70px minmax(0, 1fr);
+  padding: 34px 0;
+}
+.service-detail-content > section:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.service-detail-content > section > span {
+  color: var(--accent);
+  font: 700 12px 'DM Mono', monospace;
+  padding-top: 6px;
+}
+.service-detail-content h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -.06em;
+  line-height: 1.05;
+  margin: 0 0 14px;
+}
+.service-detail-content p {
+  color: rgba(16, 27, 40, .75);
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 0;
+  max-width: 800px;
+}
+.service-detail-faq {
+  background: var(--ink);
+  color: var(--cream);
+  display: grid;
+  gap: 10vw;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+}
+.service-detail-faq .eyebrow {
+  color: var(--lime);
+}
+.service-detail-faq h2 {
+  font-size: clamp(42px, 5.5vw, 76px);
+  letter-spacing: -.08em;
+  line-height: .95;
+  margin: 0;
+}
+.service-detail-faq-list {
+  border-top: 1px solid rgba(243, 240, 232, .3);
+}
+.service-detail-faq-list details {
+  border-bottom: 1px solid rgba(243, 240, 232, .3);
+}
+.service-detail-faq-list summary {
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.45;
+  list-style-position: outside;
+  padding: 22px 0;
+}
+.service-detail-faq-list summary::marker {
+  color: var(--lime);
+}
+.service-detail-faq-list p {
+  color: #bac2c5;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: -4px 0 24px;
+  max-width: 680px;
+}
+.service-detail-faq-list summary:focus-visible,
+.service-detail-page a:focus-visible,
+.blog-post-cta a:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 4px;
+}
+.service-detail-related {
+  background: #f8f7f2;
+}
+.service-detail-related h2 {
+  margin-bottom: 38px;
+}
+.service-detail-related > div {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.service-detail-related a {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  font-size: 16px;
+  font-weight: 700;
+  justify-content: space-between;
+  padding: 20px 18px 20px 0;
+}
+.service-detail-related a span {
+  color: var(--accent);
+  font-size: 20px;
+}
+.service-detail-related a:hover {
+  color: var(--accent);
+}
+.service-head h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.service-arrow:hover {
+  transform: translate(3px, -3px);
+}
+.blog-post-cta {
+  border-top: 1px solid var(--line);
+  margin-top: 46px;
+  padding-top: 30px;
+}
+.blog-post-cta h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -.06em;
+  margin: 0 0 10px;
+}
+.blog-post-cta p {
+  color: rgba(16, 27, 40, .75);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .service-detail-hero {
+    padding-bottom: 72px;
+    padding-top: 138px;
+  }
+  .service-detail-back {
+    margin-bottom: 28px;
+  }
+  .service-detail-hero h1 {
+    font-size: clamp(42px, 11vw, 64px);
+  }
+  .service-detail-intro,
+  .service-detail-deliverables,
+  .service-detail-faq {
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .service-detail-intro {
+    margin-top: 24px;
+  }
+  .service-detail-content > section {
+    gap: 14px;
+    grid-template-columns: 38px minmax(0, 1fr);
+    padding: 26px 0;
+  }
+  .service-detail-content h2 {
+    font-size: clamp(25px, 7vw, 34px);
+  }
+  .service-detail-content p {
+    font-size: 15px;
+  }
+  .service-detail-related h2 {
+    font-size: clamp(38px, 10vw, 54px);
+  }
+  .service-detail-related > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

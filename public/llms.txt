@@ -1,49 +1,32 @@
 # Empistotech
 
-Slogan: Nurturing Future Innovation
+Empistotech is a software and digital product development company based in Noida, Uttar Pradesh, India. The team works with businesses in Delhi NCR and across India.
 
-## Overview
-Empistotech builds web and mobile products, custom software, and automation for startups and businesses.
-
-## Website
-- [Homepage](https://empistotech.com/)
-- [About](https://empistotech.com/#about)
-- [Services](https://empistotech.com/#services)
-- [Technology Stack](https://empistotech.com/#technologies)
-- [Our Work](https://empistotech.com/#work)
-- [Industries](https://empistotech.com/#industries)
-- [Contact](https://empistotech.com/#contact)
-- [Blog](https://empistotech.com/blog)
+## Company facts
+- Website: https://empistotech.com/
+- Base: Noida, Uttar Pradesh, India
+- Service coverage: Delhi NCR and remote projects across India
+- Enquiries: pwnkumar284@gmail.com
+- LinkedIn: https://www.linkedin.com/company/empistotech/
+- Instagram: https://www.instagram.com/empistotech
 
 ## Services
-- [Full-Stack Development](https://empistotech.com/#services)
-- [Web App Development](https://empistotech.com/#services)
-- [Mobile & Desktop App Development](https://empistotech.com/#services)
-- [UI/UX Design](https://empistotech.com/#services)
-- [API & Backend Development](https://empistotech.com/#services)
-- [MVP Development](https://empistotech.com/#services)
-- [Tech Consulting](https://empistotech.com/#services)
-- [SaaS Product Development](https://empistotech.com/#services)
-- [DevOps & Cloud Infrastructure](https://empistotech.com/#services)
-- [Custom Business Software](https://empistotech.com/#services)
-- [Team Augmentation](https://empistotech.com/#services)
-- [Workflow Automation & Integrations](https://empistotech.com/#services)
+- [Web development](https://empistotech.com/services/web-development): responsive websites and web applications, from planning and design through development and launch.
+- [Custom software development](https://empistotech.com/services/custom-software-development): business software, internal tools, SaaS products, APIs, and integrations.
+- [Mobile app development](https://empistotech.com/services/mobile-app-development): iOS and Android applications using React Native or Flutter, with release preparation.
+- [MVP development](https://empistotech.com/services/mvp-development): focused first product releases designed to test a product assumption with early users.
+- [Workflow automation](https://empistotech.com/services/workflow-automation): integrations and repeatable workflows with error handling and human review where needed.
+- [Technology consulting](https://empistotech.com/services/technology-consulting): architecture reviews, technology choices, and practical delivery planning.
+- [All services](https://empistotech.com/#services)
+- [Service areas](https://empistotech.com/service-areas)
 
-## Technologies
-- React, React Native, Next.js, TypeScript
-- Node.js, Java, Spring Boot, Python, Go, .NET, Laravel
-- PostgreSQL, MySQL, MongoDB, Firebase
-- AWS, Docker, Kubernetes, GraphQL, Tailwind CSS
-- Flutter, Angular, Vue, Swift, Kotlin
-- OpenAI, TensorFlow, PyTorch, LangChain, Hugging Face
-
-## Blog
-- [Blog Home](https://empistotech.com/blog)
+## Insights
 - [Web App Architecture That Scales Without Chaos](https://empistotech.com/blog/web-app-architecture-that-scales-without-chaos)
 - [Why Businesses Need Strong UI/UX Before Launch](https://empistotech.com/blog/why-businesses-need-strong-uiux-before-launch)
 - [MVP Development for Startups Without Wasting Time](https://empistotech.com/blog/mvp-development-for-startups-without-wasting-time)
 - [AI Tools That Actually Improve Productivity](https://empistotech.com/blog/ai-tools-that-actually-improve-productivity)
+- [All insights](https://empistotech.com/blog)
 
-## Contact
+## Project enquiries
+- [Discuss a project](https://empistotech.com/#contact)
 - Email: [pwnkumar284@gmail.com](mailto:pwnkumar284@gmail.com)
-- Location: India

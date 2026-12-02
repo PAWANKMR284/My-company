@@ -29,6 +29,11 @@ const ServiceAreasPage = lazy(() =>
     default: Page,
   })),
 );
+const ServiceDetailPage = lazy(() =>
+  import("./components/ServiceDetailPage").then(
+    ({ ServiceDetailPage: Page }) => ({ default: Page }),
+  ),
+);
 
 const heroImageWidths = [480, 640, 960, 1440];
 const heroImageUrl = (image, width, format = "webp") =>
@@ -66,8 +71,8 @@ const heroImages = [
     mobileImage: "/images/custom-software-development-team-mobile.avif",
     imageAlt: "Software developers collaborating on a digital product",
     eyebrow: "Empistotech · India",
-    title: ["Build software", "that moves", "business forward."],
-    copy: "Empistotech delivers professional web development and tailored digital products for lasting business impact.",
+    title: ["Websites &", "software", "for your team."],
+    copy: "Empistotech is a Noida-based team building websites, custom software, and mobile apps for businesses across India.",
   },
   {
     image: "/images/web-development-workspace-960.webp",
@@ -217,7 +222,7 @@ function Hero() {
         ))}
       </div>
       <div className="hero-wordmark" aria-hidden="true">
-        {"SOFINFOTECH".split("").map((letter, index) => (
+        {"EMPISTOTECH".split("").map((letter, index) => (
           <span
             key={`${letter}-${index}`}
             style={{ animationDelay: `${index * 0.12}s` }}
@@ -383,7 +388,7 @@ function WorkSection() {
             <em>impact.</em>
           </h2>
         </div>
-        <TextLink className="light-link">View all work</TextLink>
+        <TextLink className="light-link">Discuss a project</TextLink>
       </div>
       <ProjectGrid />
 
@@ -587,6 +592,32 @@ function ContactSection() {
 }
 
 function HomePage() {
+  const description =
+    "Noida-based Empistotech builds websites, custom software, and mobile apps for businesses in Delhi NCR and across India.";
+  const homepageSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://empistotech.com/#website",
+        name: "Empistotech",
+        url: "https://empistotech.com/",
+        inLanguage: "en-IN",
+        publisher: { "@id": "https://empistotech.com/#organization" },
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://empistotech.com/#webpage",
+        name: "Web & Software Development in Noida | Empistotech",
+        url: "https://empistotech.com/",
+        description,
+        isPartOf: { "@id": "https://empistotech.com/#website" },
+        about: { "@id": "https://empistotech.com/#organization" },
+        inLanguage: "en-IN",
+      },
+    ],
+  };
+
   return (
     <>
       <Helmet>
@@ -594,10 +625,11 @@ function HomePage() {
         <link rel="canonical" href="https://empistotech.com/" />
         <meta
           name="description"
-          content="Noida-based Empistotech builds websites, custom software, and mobile apps for businesses in Delhi NCR, Varanasi, Prayagraj, and across India."
+          content={description}
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_IN" />
         <meta property="og:url" content="https://empistotech.com/" />
         <meta
           property="og:title"
@@ -605,7 +637,7 @@ function HomePage() {
         />
         <meta
           property="og:description"
-          content="Noida-based Empistotech builds websites, custom software, and mobile apps for businesses in Delhi NCR, Varanasi, Prayagraj, and across India."
+          content={description}
         />
         <meta
           property="og:image"
@@ -626,7 +658,7 @@ function HomePage() {
         />
         <meta
           name="twitter:description"
-          content="Noida-based Empistotech builds websites, custom software, and mobile apps for businesses across India."
+          content={description}
         />
         <meta
           name="twitter:image"
@@ -636,6 +668,9 @@ function HomePage() {
           name="twitter:image:alt"
           content="Software developers collaborating on a digital product"
         />
+        <script type="application/ld+json">
+          {JSON.stringify(homepageSchema)}
+        </script>
       </Helmet>
       <Hero />
       <IntroSection />
@@ -1022,12 +1057,15 @@ function App() {
             <Route path="/blog" element={<BlogIndexPage />} />
             <Route path="/blog/:slug" element={<BlogPage />} />
             <Route path="/service-areas" element={<ServiceAreasPage />} />
+            <Route path="/services/:slug" element={<ServiceDetailPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </main>
       {location.pathname === "/" && <ScrollProgressRail />}
-      {(location.pathname === "/" || location.pathname === "/service-areas") && (
+      {(location.pathname === "/" ||
+        location.pathname === "/service-areas" ||
+        location.pathname.startsWith("/services/")) && (
         <SiteFooter />
       )}
       {location.pathname.startsWith("/blog") && <SiteFooter />}

@@ -1,17 +1,21 @@
 RewriteEngine On
 
-# Canonical host and protocol
+# Keep one HTTPS, apex-host version of each public URL.
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^empistotech\.com$ [NC]
 RewriteRule ^ https://empistotech.com%{REQUEST_URI} [R=301,L]
 
-# Canonical routes are served from prerendered HTML while keeping clean URLs.
+# Redirect trailing-slash variants to the canonical clean URLs.
 RewriteRule ^service-areas/$ /service-areas [R=301,L]
 RewriteRule ^blog/$ /blog [R=301,L]
 RewriteRule ^blog/(web-app-architecture-that-scales-without-chaos|why-businesses-need-strong-uiux-before-launch|mvp-development-for-startups-without-wasting-time|ai-tools-that-actually-improve-productivity)/$ /blog/$1 [R=301,L]
+RewriteRule ^services/(web-development|custom-software-development|mobile-app-development|mvp-development|workflow-automation|technology-consulting)/$ /services/$1 [R=301,L]
+
+# Serve prerendered HTML while keeping clean public URLs.
 RewriteRule ^service-areas$ /service-areas.html [L]
 RewriteRule ^blog$ /blog.html [L]
 RewriteRule ^blog/(web-app-architecture-that-scales-without-chaos|why-businesses-need-strong-uiux-before-launch|mvp-development-for-startups-without-wasting-time|ai-tools-that-actually-improve-productivity)$ /blog-articles/$1.html [L]
+RewriteRule ^services/(web-development|custom-software-development|mobile-app-development|mvp-development|workflow-automation|technology-consulting)$ /service-pages/$1.html [L]
 
 # Keep real files/directories and unknown paths on normal server handling.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
